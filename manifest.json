@@ -1,0 +1,19 @@
+{
+  "name": "Sudoku Dad",
+  "short_name": "Sudoku Dad",
+  "description": "Large-print, friendly Sudoku built for Dave",
+  "start_url": "/sudoku-dad/index.html",
+  "scope": "/sudoku-dad/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF8F5",
+  "theme_color": "#1E40AF",
+  "icons": [
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
