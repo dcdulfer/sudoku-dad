@@ -32,7 +32,7 @@
 
   const SUBTEXT_MESSAGES = [
     'Every single square locked in to perfection!',
-    'Sharp as a tack—ready to see what pose pops up next?',
+    'Sharp as a tack—every row, column, and box nailed!',
     'That puzzle never stood a chance!',
     'Masterclass in logic. Want to go for another?',
     'Another win in the books!'
