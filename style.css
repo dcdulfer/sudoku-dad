@@ -29,48 +29,54 @@
 html, body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  max-width: 100vw;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-main);
-  height: 100dvh;
-  max-height: 100dvh;
+  height: calc(var(--vh) * 100);
+  max-height: calc(var(--vh) * 100);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* Compact Single-Screen Portrait Header */
+/* Compact Single-Screen Portrait Header — prevents left-edge clipping on narrow Samsung viewports */
 .top-bar {
   width: 100%;
   max-width: 1040px;
-  padding: 6px 12px;
+  padding: 5px 8px;
   display: flex;
   flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   border-bottom: 1.5px solid #E5E7EB;
   background: var(--bg-card);
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .title-group {
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .title-group h1 {
   margin: 0;
-  font-size: clamp(1.15rem, 4.2vw, 1.85rem);
+  font-size: clamp(1.05rem, 4.3vw, 1.85rem);
   color: var(--primary);
   letter-spacing: -0.02em;
   line-height: 1.1;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .greeting {
   margin: 1px 0 0;
-  font-size: clamp(0.76rem, 2.7vw, 1.05rem);
+  font-size: clamp(0.72rem, 2.7vw, 1.05rem);
   font-weight: 600;
   color: var(--text-muted);
   white-space: nowrap;
@@ -81,28 +87,31 @@ html, body {
 .stats-bar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
+  gap: 4px;
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .level-selector {
   display: flex;
   background: #E5E7EB;
   padding: 2px;
-  border-radius: 9px;
-  gap: 2px;
+  border-radius: 8px;
+  gap: 1px;
+  flex-shrink: 1;
 }
 
 .lvl-btn {
   border: none;
   background: transparent;
-  padding: 4px 8px;
-  font-size: clamp(0.78rem, 2.8vw, 1rem);
+  padding: 4px 6px;
+  font-size: clamp(0.72rem, 2.8vw, 1rem);
   font-weight: 700;
-  border-radius: 7px;
+  border-radius: 6px;
   cursor: pointer;
   color: var(--text-main);
-  min-height: 30px;
+  min-height: 28px;
+  white-space: nowrap;
 }
 
 .lvl-btn.active {
@@ -113,21 +122,23 @@ html, body {
 .timer-box {
   display: flex;
   align-items: center;
-  gap: 3px;
-  font-size: clamp(0.8rem, 2.8vw, 1.05rem);
+  gap: 2px;
+  font-size: clamp(0.74rem, 2.8vw, 1.05rem);
   font-weight: 700;
   background: #F3F4F6;
-  padding: 4px 8px;
+  padding: 4px 6px;
   border-radius: 8px;
-  min-height: 30px;
+  min-height: 28px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .icon-btn {
   background: none;
   border: none;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   cursor: pointer;
-  padding: 0 2px;
+  padding: 0 1px;
   line-height: 1;
 }
 
@@ -135,18 +146,21 @@ html, body {
 .game-container {
   width: 100%;
   max-width: 1040px;
-  padding: 6px 10px 8px;
+  padding: 4px 8px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  flex: 1;
+  gap: 4px;
+  flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
 }
 
 @media (min-width: 820px) {
+  .top-bar {
+    padding: 8px 16px;
+  }
   .game-container {
     flex-direction: row;
     justify-content: center;
@@ -156,7 +170,7 @@ html, body {
   }
 }
 
-/* Board fits tightly within available portrait height & width without scrolling */
+/* Board fits cleanly above the 2-row large number pad without clipping */
 .board-wrapper {
   display: flex;
   flex-direction: column;
@@ -165,10 +179,11 @@ html, body {
   width: 100%;
   flex: 1 1 auto;
   min-height: 0;
+  overflow: hidden;
 }
 
 .sudoku-grid {
-  --board-size: min(92vw, calc(var(--vh) * 52), 440px);
+  --board-size: min(92vw, calc(var(--vh) * 47), 430px);
   width: var(--board-size);
   height: var(--board-size);
   display: grid;
@@ -189,6 +204,7 @@ html, body {
   }
 }
 
+/* Extra-large, bold, crisp grid numbers for elderly readability */
 .cell {
   background: var(--cell-bg);
   border-right: 1px solid var(--border-thin);
@@ -196,8 +212,9 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(1.05rem, 4.2vw, 1.95rem);
-  font-weight: 800;
+  font-size: clamp(1.35rem, 5.4vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1;
   cursor: pointer;
   position: relative;
   padding: 0;
@@ -287,7 +304,7 @@ html, body {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.15);
+    transform: scale(1.12);
     background-color: #FEF3C7;
     border-color: var(--accent-warm);
     box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
@@ -318,7 +335,7 @@ html, body {
   }
 }
 
-/* Pencil Notes Grid inside a Cell */
+/* Larger Pencil Notes Grid inside a Cell */
 .notes-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -329,9 +346,9 @@ html, body {
 }
 
 .note-num {
-  font-size: clamp(0.45rem, 1.45vw, 0.78rem);
-  font-weight: 700;
-  color: #374151;
+  font-size: clamp(0.62rem, 1.9vw, 0.92rem);
+  font-weight: 800;
+  color: #1F2937;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -339,13 +356,13 @@ html, body {
 }
 
 .status-message {
-  min-height: 20px;
-  margin: 4px 0 0;
-  font-size: clamp(0.8rem, 2.8vw, 1.05rem);
+  min-height: 18px;
+  margin: 3px 0 0;
+  font-size: clamp(0.78rem, 2.8vw, 1.05rem);
   font-weight: 700;
   color: var(--primary);
   text-align: center;
-  line-height: 1.2;
+  line-height: 1.15;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -358,14 +375,14 @@ html, body {
   max-width: 440px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
 .action-buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  gap: 5px;
 }
 
 .action-btn {
@@ -373,10 +390,10 @@ html, body {
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 6px 4px;
-  min-height: 38px;
-  font-size: clamp(0.78rem, 2.6vw, 0.95rem);
+  gap: 3px;
+  padding: 5px 3px;
+  min-height: 36px;
+  font-size: clamp(0.75rem, 2.7vw, 0.95rem);
   font-weight: 700;
   background: var(--bg-card);
   color: var(--text-main);
@@ -404,43 +421,45 @@ html, body {
 }
 
 .btn-icon {
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1;
 }
 
-/* Single compact row of 9 number buttons on portrait phones */
+/* Two-Row Large Number Pad for Elderly Players (Row 1: 1-5, Row 2: 6-9 centered) */
 .numpad {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 4px;
-}
-
-@media (min-width: 820px) {
-  .numpad {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
 }
 
 .num-btn {
-  min-height: 44px;
-  font-size: clamp(1.25rem, 4.8vw, 1.8rem);
-  font-weight: 800;
+  flex: 0 0 calc((100% - 24px) / 5);
+  min-height: 50px;
+  font-size: clamp(1.65rem, 6.2vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1;
   background: var(--bg-card);
   color: var(--primary);
-  border: 2px solid #93C5FD;
-  border-radius: 10px;
+  border: 2.5px solid #93C5FD;
+  border-radius: 12px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
   padding: 0;
 }
 
 @media (min-width: 820px) {
+  .numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
   .num-btn {
-    min-height: 58px;
+    min-height: 62px;
     border-radius: 14px;
   }
 }
@@ -463,17 +482,17 @@ html, body {
 .bottom-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 6px;
 }
 
 .primary-btn,
 .secondary-btn {
-  min-height: 40px;
-  font-size: clamp(0.88rem, 3.1vw, 1.1rem);
+  min-height: 38px;
+  font-size: clamp(0.86rem, 3.1vw, 1.1rem);
   font-weight: 800;
   border-radius: 10px;
   cursor: pointer;
-  padding: 6px 12px;
+  padding: 5px 10px;
 }
 
 @media (min-width: 820px) {

@@ -826,10 +826,23 @@
     });
   }
 
-  syncViewportUnit();
-  window.addEventListener('resize', syncViewportUnit);
+  function scheduleViewportSync() {
+    syncViewportUnit();
+    requestAnimationFrame(syncViewportUnit);
+    setTimeout(syncViewportUnit, 120);
+    setTimeout(syncViewportUnit, 350);
+  }
+
+  scheduleViewportSync();
+  window.addEventListener('load', scheduleViewportSync);
+  window.addEventListener('pageshow', scheduleViewportSync);
+  window.addEventListener('resize', scheduleViewportSync);
+  window.addEventListener('orientationchange', scheduleViewportSync);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) scheduleViewportSync();
+  });
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', syncViewportUnit);
+    window.visualViewport.addEventListener('resize', scheduleViewportSync);
   }
 
   buildGridDOM();

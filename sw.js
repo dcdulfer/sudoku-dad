@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sudoku-dad-v5';
+const CACHE_NAME = 'sudoku-dad-v6';
 const POSES = Array.from({ length: 25 }, (_, i) => `./assets/pose-${String(i + 1).padStart(2, '0')}.png`);
 const ASSETS = [
   './',
